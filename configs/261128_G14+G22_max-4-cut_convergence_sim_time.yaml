@@ -1,5 +1,6 @@
 # Convergence study for the extended GSet benchmark: G14 (G14-G17) and G22 (G22-G26), Max-4-Cut,
-# at the stage-1 best hyperparameters. Otherwise identical to 260128_gset_max-4-cut_convergence_sim_time.yaml.
+# at the stage-1 best hyperparameters. Otherwise identical to 260128_gset_max-4-cut_convergence_sim_time.yaml,
+# except the CIM beta_schedule, lin(0,0.02) as in the Max-4-Cut benchmark instead of that config's lin(0,0.01).
 
 # General configuration
 num_runs: 100  # Number of different seeds to run per parameter set
@@ -70,6 +71,6 @@ models:
     T: [1, 10, 50, 100, 500, 1000, 2000, 5000, 10000] # Default: 1000
     dt: 1e-2
     alpha: [-50]
-    beta_schedule: ["lin(0,0.01)"]
+    beta_schedule: ["lin(0,0.02)"]
     #B_num_vertices: fetched from table
     #zeta: fetched from table
