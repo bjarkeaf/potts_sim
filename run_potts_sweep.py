@@ -795,7 +795,7 @@ def generate_param_sets(model_type, model_params, T, dt, hyperparams_from_csv=No
     # For each model type, define how to generate parameter sets
     if model_type == ModelType.POLYNOMIAL or model_type == ModelType.QPDC:
         # Handle expression-based poly_order
-        raw_poly_orders = expand_param_values(model_params.get('poly_order', [3]))
+        raw_poly_orders = expand_param_values(get_param('poly_order', [3]))
         poly_orders = []
         for po in raw_poly_orders:
             if isinstance(po, str) and any(token in po for token in ['num_states', 'num_vertices', 'num_edges']):
