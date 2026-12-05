@@ -1,0 +1,72 @@
+# Rerun of part of 260128_g05_convergence_time_step.yaml for the revised paper results: Polynomial at the table poly_order (previously ignored), on the graphs whose table order is not 3.
+# The rows produced here replace the corresponding rows in results/paper/results_260128_g05_convergence_time_step.parquet.
+
+# General configuration
+num_runs: 100  # Number of different seeds to run per parameter set
+graph_path:
+  - "graphs/g05/g05_5.0.col"
+  - "graphs/g05/g05_5.1.col"
+  - "graphs/g05/g05_5.2.col"
+  - "graphs/g05/g05_5.3.col"
+  - "graphs/g05/g05_5.4.col"
+  - "graphs/g05/g05_5.5.col"
+  - "graphs/g05/g05_5.6.col"
+  - "graphs/g05/g05_5.7.col"
+  - "graphs/g05/g05_5.8.col"
+  - "graphs/g05/g05_5.9.col"
+  - "graphs/g05/g05_10.0.col"
+  - "graphs/g05/g05_10.1.col"
+  - "graphs/g05/g05_10.2.col"
+  - "graphs/g05/g05_10.3.col"
+  - "graphs/g05/g05_10.4.col"
+  - "graphs/g05/g05_10.5.col"
+  - "graphs/g05/g05_10.6.col"
+  - "graphs/g05/g05_10.7.col"
+  - "graphs/g05/g05_10.8.col"
+  - "graphs/g05/g05_10.9.col"
+  - "graphs/g05/g05_20.0.col"
+  - "graphs/g05/g05_20.1.col"
+  - "graphs/g05/g05_20.4.col"
+  - "graphs/g05/g05_20.6.col"
+  - "graphs/g05/g05_20.8.col"
+  - "graphs/g05/g05_20.9.col"
+  - "graphs/g05/g05_30.2.col"
+  - "graphs/g05/g05_30.3.col"
+  - "graphs/g05/g05_30.5.col"
+  - "graphs/g05/g05_30.6.col"
+  - "graphs/g05/g05_30.7.col"
+  - "graphs/g05/g05_30.8.col"
+  - "graphs/g05/g05_30.9.col"
+  - "graphs/g05/g05_40.0.col"
+  - "graphs/g05/g05_40.4.col"
+  - "graphs/g05/g05_40.6.col"
+  - "graphs/g05/g05_40.8.col"
+  - "graphs/g05/g05_50.0.col"
+  - "graphs/g05/g05_50.1.col"
+  - "graphs/g05/g05_50.2.col"
+  - "graphs/g05/g05_50.4.col"
+  - "graphs/g05/g05_50.5.col"
+  - "graphs/g05/g05_50.6.col"
+out_dir: "results/"  # Directory to save results
+
+# Wall time estimation
+assumed_time_per_step_us: 10 # Assumed time between steps in microseconds
+
+hyperparam_table: "../best_hyperparams/260123_g05.csv"
+
+# Global simulation parameters (can be overridden per model)
+T: 100         # Total simulation time
+dt: 1e-2       # Time step
+num_states: 3  # Number of Potts states
+noise_factor: 1e-4  # Noise scaling
+
+# Parameter sweeps for each model type
+models:
+  POLYNOMIAL:
+    T: 1000 #[10, 100, 1000, 5000, 10000] # Default: 1000
+    dt: [1e-1,1e-2,1e-3,1e-4] # Default: 1e-3
+    #poly_order: "3:1:10"
+    beta_schedule: ["lin(1/mu_max, 1/mu_max + 2)"]  # Linear ramp starting at threshold 1/mu_max
+    gamma_schedule: # Gamma defined as a factor times beta
+      based_on: "beta_schedule"
+      #factor: "0:0.5:10" # Matlab style: start:step:end

@@ -44,7 +44,7 @@ models:
       #factor: fetched from table
 
   FIXED_AMPLITUDE:
-    T: [1, 10, 50, 100, 50, 1000, 2000, 5000, 10000] # Default: 1000
+    T: [1, 10, 50, 100, 500, 1000, 2000, 5000, 10000] # Default: 1000
     dt: 1e-3
     gamma_schedule: ["lin(0,10.0)"]
 
