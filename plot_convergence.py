@@ -58,10 +58,11 @@ def resolve_config_path(parquet_path: str) -> Optional[Path]:
     else:
         basename = filename
 
-    # Look for run_info file
+    # Look for run_info file. Without one (e.g. results/paper/), fall back to the repo's configs/<basename>.yaml
     run_info_path = results_dir / f'run_info_{basename}.yaml'
     if not run_info_path.exists():
-        return None
+        repo_config = Path(__file__).resolve().parent / 'configs' / f'{basename}.yaml'
+        return repo_config if repo_config.exists() else None
 
     # Read config_file field from run_info
     try:
