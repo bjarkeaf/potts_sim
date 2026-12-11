@@ -1,0 +1,32 @@
+# Extended GSet benchmark (G22-26, Max-4-Cut), stage 2: new points beyond the stage-1 grid, seeds 0-99.
+# Merges with 261211_G22-26_max-4-cut_stage2 and the stage-1 results into the final sweep.
+
+num_runs: 100
+graph_path: [graphs/gset/G22.col, graphs/gset/G23.col, graphs/gset/G24.col, graphs/gset/G25.col,
+  graphs/gset/G26.col]
+out_dir: results/
+assumed_time_per_step_us: 200
+T: 100
+dt: 1e-2
+num_states: 4
+noise_factor: 1e-4
+models:
+  NEC:
+    T: 5e3
+    dt: 1e-2
+    poly_order: [4]
+    alpha_rate: [1e-2]
+    r_target: [3.75, 4.0, 4.25, 4.5]
+    initial_alpha: -mu_max
+    gamma_schedule:
+      prototype: lin(0,1)
+      factor: [0.0, 0.1, 0.25, 0.5, 1.0, 2.0]
+  POLYNOMIAL:
+    T: 1000
+    dt: 1e-3
+    poly_order: [20, 22]
+    beta_schedule: ['lin(1/mu_max, 1/mu_max + 2)']
+    gamma_schedule:
+      based_on: beta_schedule
+      factor: [0.0, 0.1, 0.2, 0.30000000000000004, 0.4, 0.5, 0.6000000000000001, 0.7000000000000001,
+        0.8]

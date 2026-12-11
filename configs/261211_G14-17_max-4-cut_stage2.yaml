@@ -1,0 +1,59 @@
+# Extended GSet benchmark (G14-17, Max-4-Cut), stage 2: seeds 10-99 on the stage-1 points selected for the final sweep.
+# Values are copied exactly from the stage-1 results so parameter ids match 261125_G14-17_max-4-cut_stage1 and the seeds merge into 100 per point.
+
+num_runs: 100
+graph_path: [graphs/gset/G14.col, graphs/gset/G15.col, graphs/gset/G16.col, graphs/gset/G17.col]
+out_dir: results/
+assumed_time_per_step_us: 200
+T: 100
+dt: 1e-2
+num_states: 4
+noise_factor: 1e-4
+models:
+  NEC:
+    T: 5e3
+    dt: 1e-2
+    poly_order: [4]
+    alpha_rate: [1e-2]
+    r_target: [0.75, 1.0, 1.25, 1.5, 1.75, 2.0, 2.25, 2.5, 2.75, 3.0]
+    initial_alpha: -mu_max
+    gamma_schedule:
+      prototype: lin(0,1)
+      factor: [0.0, 0.1, 0.25, 0.5]
+  FIXED_AMPLITUDE:
+    T: 1000
+    dt: 1e-3
+    gamma_schedule: ['lin(0,10.0)']
+  POLYNOMIAL:
+    T: 1000
+    dt: 1e-3
+    poly_order: [6, 8, 10, 12, 14, 16, 18, 20]
+    beta_schedule: ['lin(1/mu_max, 1/mu_max + 2)']
+    gamma_schedule:
+      based_on: beta_schedule
+      factor: [0.0, 0.1, 0.2, 0.30000000000000004, 0.4]
+  QPDC:
+    T: 1000
+    dt: 1e-3
+    poly_order: [2*num_states - 1]
+    beta_schedule: [const(1/(1+num_edges/num_vertices))]
+    gamma_schedule:
+      prototype: linspan(0, T)
+      factor: [0.0, 0.2, 0.4, 0.6000000000000001, 0.8, 1.0, 1.2000000000000002, 1.4000000000000001,
+        1.6, 1.8, 2.0, 2.2, 2.4000000000000004, 2.6, 2.8000000000000003]
+  SIGMOID:
+    T: 2000
+    dt: 1e-3
+    alpha: [-60.0, -50.0, -40.0, -30.0, -20.0, -10.0, 0.0]
+    beta_schedule: ['lin((1-alpha)/mu_max, (1-alpha)/mu_max + 20)']
+    gamma_schedule:
+      based_on: beta_schedule
+      factor: [0.0, 0.1, 0.2, 0.30000000000000004, 0.4]
+  CIM:
+    T: 1000
+    dt: 1e-2
+    alpha: [-50]
+    beta_schedule: ['lin(0,0.02)']
+    B_num_vertices: [75.0, 100.0, 125.0, 150.0, 175.0, 200.0, 225.0, 250.0, 275.0]
+    zeta: [0.55, 0.6000000000000001, 0.65, 0.7, 0.75, 0.8]
+first_seed: 10

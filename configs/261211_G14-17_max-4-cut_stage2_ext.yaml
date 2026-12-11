@@ -1,0 +1,20 @@
+# Extended GSet benchmark (G14-17, Max-4-Cut), stage 2: new points beyond the stage-1 grid, seeds 0-99.
+# Merges with 261211_G14-17_max-4-cut_stage2 and the stage-1 results into the final sweep.
+
+num_runs: 100
+graph_path: [graphs/gset/G14.col, graphs/gset/G15.col, graphs/gset/G16.col, graphs/gset/G17.col]
+out_dir: results/
+assumed_time_per_step_us: 200
+T: 100
+dt: 1e-2
+num_states: 4
+noise_factor: 1e-4
+models:
+  POLYNOMIAL:
+    T: 1000
+    dt: 1e-3
+    poly_order: [22, 24]
+    beta_schedule: ['lin(1/mu_max, 1/mu_max + 2)']
+    gamma_schedule:
+      based_on: beta_schedule
+      factor: [0.0, 0.1, 0.2, 0.30000000000000004, 0.4]
